@@ -334,16 +334,23 @@ void Device::createDevice(const std::vector<const char*>& extensions, VkPhysical
     deviceExtensions.insert(deviceExtensions.end(), extensions.begin(), extensions.end());
 
     // Iterate all physical devices
-    uint32_t n;
+    uint32_t n = 0;
     Check::Vk(vkEnumeratePhysicalDevices(mInstance, &n, nullptr));
+    if (n == 0) {
+        Log::Error("No Vulkan physical devices available");
+        return;
+    }
+
     std::vector<VkPhysicalDevice> physicalDevices(n);
     Check::Vk(vkEnumeratePhysicalDevices(mInstance, &n, physicalDevices.data()));
 
     if (physicalDeviceIndex != std::numeric_limits<uint32_t>::max()) {
         if (physicalDeviceIndex >= n) {
             Log::Error("Requested device index out-of-bounds: {} ({} available)", physicalDeviceIndex, n);
+            return;
         }
     } else {
+        physicalDeviceIndex = 0;
         for (uint32_t i = 0; i < n; i++) {
             VkPhysicalDeviceProperties2 prop = {
                 .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2,
