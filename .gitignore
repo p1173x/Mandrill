@@ -366,5 +366,8 @@ FodyWeavers.xsd
 # Visual Studio Code
 .vscode
 
+# Jetbrains IDEA
+.idea
+
 # Ignore resources
 res/

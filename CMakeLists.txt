@@ -14,8 +14,8 @@ if(POLICY CMP0167)
   cmake_policy(SET CMP0167 NEW)
 endif()
 
-# Get the Mandrill version from git tags, or fallback to 1.0.0 if not available
-set(MANDRILL_VERSION_FALLBACK "1.0.0")
+# Get the Mandrill version from git tags, or fallback to 1.0.1 if not available
+set(MANDRILL_VERSION_FALLBACK "1.0.1")
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/MandrillVersion.cmake)
 mandrill_version(${CMAKE_CURRENT_LIST_DIR} MANDRILL_VERSION MANDRILL_VERSION_STRING)
 
