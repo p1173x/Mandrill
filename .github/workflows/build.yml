@@ -54,9 +54,9 @@ jobs:
           sudo apt-get install -y libwayland-dev libxkbcommon-dev xorg-dev
 
       - name: Install Vulkan SDK
-        uses: humbletim/install-vulkan-sdk@v1.2
+        uses: jakoch/install-vulkan-sdk-action@v1.8.1
         with:
-          version: latest
+          vulkan_version: 1.4.363.1
           cache: true
 
       - name: Set up MSVC environment
