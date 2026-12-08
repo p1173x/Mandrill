@@ -245,8 +245,11 @@ namespace Mandrill
         /// Constructor for pipeline description.
         /// </summary>
         /// <param name="bindingDescriptions">Vertex binding description, will default to binding description that fits
-        /// the Scene abstraction</param> <param name="attributeDescriptions">Vertex attribute description, will default
-        /// to binding description that fits the Scene abstraction</param>
+        /// the Scene abstraction</param>
+        /// <param name="attributeDescriptions">Vertex attribute description, will default to attribute description that
+        /// fits the Scene abstraction</param>
+        /// <param name="colorBlendAttachmentStates">Color blend state for each color attachment, will default to a
+        /// single attachment with blending disabled</param>
         MANDRILL_API
         PipelineDesc(
             std::vector<VkVertexInputBindingDescription> bindingDescriptions = defaultBindingDescriptions,

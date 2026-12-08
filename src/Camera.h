@@ -156,7 +156,7 @@ namespace Mandrill
         /// <summary>
         /// Set the aspect ratio of the camera. Width / height.
         /// </summary>
-        /// <param name="aspect">Aspect ratio</param>
+        /// <param name="aspectRatio">Aspect ratio</param>
         MANDRILL_API void setAspectRatio(float aspectRatio)
         {
             mAspectRatio = aspectRatio;
