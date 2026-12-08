@@ -26,6 +26,9 @@ message(STATUS "Mandrill version: ${MANDRILL_VERSION_STRING}")
 # Whether sample apps should be built or not
 option(MANDRILL_EXCLUDE_APPS "Exclude apps from build" OFF)
 
+# Only configure the documentation, skipping the library, its dependencies and the apps
+option(MANDRILL_DOC_ONLY "Only configure the documentation" OFF)
+
 set(MANDRILL_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 function(add_mandrill_executable TARGET)
@@ -65,6 +68,8 @@ function(add_shaders TARGET)
     add_dependencies(${TARGET} ${TARGET}Shaders)
 endfunction()
 
+if (NOT MANDRILL_DOC_ONLY)
+
 find_package(Vulkan REQUIRED COMPONENTS glslc shaderc_combined)
 
 find_package(OpenVDB QUIET)
@@ -89,6 +94,8 @@ if (NOT MANDRILL_EXCLUDE_APPS)
     add_subdirectory(app)
 endif()
 
+endif(NOT MANDRILL_DOC_ONLY)
+
 # Download resources
 message(STATUS "Downloading Mandrill resources...")
 include(FetchContent)
@@ -104,8 +111,12 @@ option(MANDRILL_BUILD_DOC "Build documentation" ON)
 configure_file(doc/doxygen-awesome.css ${CMAKE_CURRENT_BINARY_DIR}/doc/doxygen-awesome.css COPYONLY)
 configure_file(doc/doxygen-awesome-sidebar-only.css ${CMAKE_CURRENT_BINARY_DIR}/doc/doxygen-awesome-sidebar-only.css COPYONLY)
 
-if (MANDRILL_BUILD_DOC)
-    find_package(Doxygen)
+if (MANDRILL_BUILD_DOC OR MANDRILL_DOC_ONLY)
+    if (MANDRILL_DOC_ONLY)
+        find_package(Doxygen REQUIRED)
+    else()
+        find_package(Doxygen)
+    endif()
     if (DOXYGEN_FOUND)
 
         set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/doc/Doxyfile.in)
@@ -123,4 +134,4 @@ if (MANDRILL_BUILD_DOC)
     else (DOXYGEN_FOUND)
       message("Doxygen need to be installed to generate the doxygen documentation")
     endif (DOXYGEN_FOUND)
-endif(MANDRILL_BUILD_DOC)
+endif(MANDRILL_BUILD_DOC OR MANDRILL_DOC_ONLY)

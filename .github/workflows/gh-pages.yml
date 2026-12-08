@@ -15,29 +15,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          submodules: 'recursive'
           # The version is derived from git tags, which a shallow checkout would not fetch
           fetch-depth: 0
 
-      - name: Install dependencies
+      - name: Install Doxygen
         run: |
           sudo apt-get update
-          sudo apt-get install -y doxygen cmake libwayland-dev libxkbcommon-dev xorg-dev libvulkan-dev
-
-      - name: Install Vulkan SDK
-        uses: humbletim/install-vulkan-sdk@v1.2
-        with:
-          version: latest
-          cache: true
+          sudo apt-get install -y doxygen
 
       - name: Configure & build docs
         run: |
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release ..
-          cmake --build . --target doc
+          cmake -S . -B build -DMANDRILL_DOC_ONLY=ON
+          cmake --build build --target doc
 
       - name: Prepare for Pages
         run: |
