@@ -29,6 +29,7 @@ jobs:
             os: windows-latest
             # The runners also have MinGW gcc on PATH, so pick cl explicitly
             cmake_args: -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl
+            vulkan_components: com.lunarg.vulkan.debug
           - name: Linux GCC
             os: ubuntu-latest
             cmake_args: -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
@@ -57,7 +58,8 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.8.1
         with:
           vulkan_version: 1.4.363.1
-          cache: true
+          optional_components: ${{ matrix.vulkan_components }}
+          cache: false
 
       - name: Set up MSVC environment
         if: runner.os == 'Windows'
